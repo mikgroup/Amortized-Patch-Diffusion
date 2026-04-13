@@ -1,6 +1,36 @@
-# On conditional diffusion models for PDE simulations
+# Amortized Patch Diffusion
 
-This folder contains the code for the paper 'On conditional diffusion models for PDE simulations' accepted at NeurIPS 2024.  
+> **⚠️ WORK IN PROGRESS — This repository is under active construction and is not yet stable. Interfaces, training scripts, and data formats will change without notice.**
+
+---
+
+## Origin & Attribution
+
+This repository is a fork and extension of **[cambridge-mlg/pdediff](https://github.com/cambridge-mlg/pdediff)**, the official code release for:
+
+> **"On Conditional Diffusion Models for PDE Simulations"**
+> Accepted at NeurIPS 2024.
+> Authors: [cambridge-mlg](https://github.com/cambridge-mlg)
+
+All original code, architecture designs, and training procedures are the work of the original authors and remain subject to the original [MIT License](LICENSE). We are deeply grateful for their open-source contribution.
+
+---
+
+## What This Fork Is Doing (Research Goals)
+
+The goal of this fork is to extend the amortized conditional diffusion framework from [cambridge-mlg/pdediff](https://github.com/cambridge-mlg/pdediff) in two ways:
+
+1. **Patch-based training**: Rather than training on full-resolution PDE fields, we extract 64×64 spatial patches from consecutive frame pairs (P_t, P_{t+1}) cropped from 3D+t volumetric simulation data. This makes the prior independent of global spatial resolution and more transferable.
+
+2. **INR regularization**: The trained conditional prior p(P_{t+1} | P_t) is used as a regularizer for an Implicit Neural Representation (INR) that reconstructs 3D+t volumes from sparse observations. During INR training, the diffusion model scores the INR's temporal predictions and provides gradient signal toward physically plausible transitions.
+
+**Status**: Pre-alpha. The original pdediff experiments (Burgers, KS, Kolmogorov) run as-is. Patch extraction and INR integration are under development.
+
+---
+
+# On conditional diffusion models for PDE simulations (Original README)
+
+This folder contains the code for the paper 'On conditional diffusion models for PDE simulations' accepted at NeurIPS 2024.
 
 
 ## How to install
